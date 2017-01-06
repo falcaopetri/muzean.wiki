@@ -1,5 +1,3 @@
-# Gramática Muzean
-
 > Essa gramática será atualizada ao longo do projeto.
 
 
