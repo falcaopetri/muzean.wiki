@@ -3,41 +3,102 @@
 
 
 ```
-<programa> ::= <cabecalho> /n/n <compassos>
+grammar Muzean;
 
-<cabecalho> ::= <definicoes> /n/n <flags>+
+/*
+1. <programa> ::= <cabecalho> \n\n <compassos>
+*/
+programa : cabecalho '\n\n' compassos;
 
-<definicoes> ::= # ALIAS : <compassos>
+/*
+2. <cabecalho> ::= <definicoes> \n\n <flags>+
+*/
+cabecalho : definicoes '\n\n' flags+;
 
-<flags> ::= ‘tom’ : NOTA  /n  ‘escala’ : ESCALA  /n ‘compasso’ : NUMERO /n <flag>
+/*
+3. <definicoes> ::= # ALIAS : <compassos>
+*/
+definicoes : '#' ALIAS ':' compassos;
 
-<flag> ::=   ‘deslocamento’ : NUMERO  /n <flag> | ‘transposicao’ : NOTA /n <flag> | vazio
+/*
+4. <flags> ::= ‘tom’ : NOTA  \n  ‘escala’ : ESCALA  \n ‘compasso’ : NUMERO \n <flag>
+*/
+flags : 'tom :' NOTA '\n' 'escala :' ESCALA '\n' 'compasso :' NUMERO '\n' flag;
 
-<compassos> ::= <estruturas> /n <compassos>*
+/*
+5. <flag> ::=   ‘deslocamento’ : NUMERO  \n <flag> | ‘transposicao’ : NOTA \n <flag> | vazio
+*/
+flag : 'deslocamento :' NUMERO '\n' flag | 'transposicao :' NOTA '\n' flag | ;
 
-<estruturas> ::= <loop> | <compasso> | ALIAS
+/*
+6. <compassos> ::= <estruturas> \n <compassos>*
+*/
+compassos : estruturas '\n' compassos*;
 
-<loop> ::= NUMERO { <compassos> }
+/*
+7. <estruturas> ::= <loop> | <compasso> | ALIAS
+*/
+estruturas : loop | compasso | ALIAS;
 
-<compassos> :: = [ <sons> ]
+/*
+8. <loop> ::= NUMERO { <compassos> }
+*/
+loop : NUMERO '{' compassos '}';
 
-<sons> ::= <som> (, <som>)*
+/*
+9. <compasso> :: = [ <sons> ]
+*/
+compasso : '[' sons ']';
 
-<som> ::= <nota> | <acorde> | - | *
+/*
+10. <sons> ::= <som> (, <som>)*
+*/
+sons : som (', ' som)*;
 
-<nota> ::= NOTA OCTAVE
+/*
+11. <som> ::= <nota> | <acorde> | - | *
+*/
+som : nota | acorde | '-' | '*';
 
-<acorde> ::= ( <nota> )
+/*
+12. <nota> ::= NOTA OCTAVE
+*/
+nota : NOTA OCTAVE;
 
-ALIAS: [A-Z]+
+/*
+13. <acorde> ::= ( <nota> )
+*/
+acorde : '(' nota ')';
 
-OCTAVE: ([0-9])
+/*REGEX*/
 
-NOTA: C | C# | D | D# | E | F | F# | G | G# | A | A# | B
+/*
+14. ALIAS : [A-Z]+; 
+*/
+ALIAS: ('A'..'Z')+;
 
-COMMENT: \/\/.*\/n
+/*
+15. OCTAVE: ([0-9])
+*/
+OCTAVE : ('0'..'9');
 
-NUMERO: [1-9][0-9]*
+/*
+16. NOTA: C | C# | D | D# | E | F | F# | G | G# | A | A# | B
+*/
+NOTA : 'C' | 'C#' | 'D' | 'D#' | 'E' | 'F' | 'F#' | 'G'| 'G#' | 'A' | 'A#' | 'B';
 
-ESCALA: m | M
+/*
+17. COMMENT: \/\/.*\\n
+*/
+COMMENT :	'--' ~('\n' | '\r')* '\r'? '\n' {skip();};
+
+/*
+18. NUMERO: [1-9][0-9]*
+*/
+NUMERO : '1'..'9' ('0'..'9')*;
+
+/*
+19. ESCALA: m | M
+*/
+ESCALA : 'm' | 'M';
 ```
