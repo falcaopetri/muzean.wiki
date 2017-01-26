@@ -2,5 +2,5 @@
 * ~Verificar se compassos tem o tamanho correto~ (resolvido no semântico)
 * Verificar se transposição gera notas fora do range do MIDI
 * Verificação de ALIAS duplicado
-* Verificação de ALIAS declarado
-* Verificar '*' aparece na primeira nota do compasso
+* ~Verificação de ALIAS declarado~
+* ~Verificar '*' aparece na primeira nota do compasso~
