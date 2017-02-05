@@ -4,4 +4,4 @@
 * [x] Verificação de ALIAS duplicado
 * [x] Verificação de ALIAS declarado
 * [x] Verificar '*' aparece na primeira nota do compasso
-- [ ] Verificar se oitava especificada é válida
+* [x] Verificar se oitava especificada é válida
